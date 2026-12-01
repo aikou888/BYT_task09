@@ -31,7 +31,7 @@ public class Calculator {
      * Example: {@code add(2, 3) = 5}
      */
     public double add(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return a+b;
     }
 
     /**
@@ -40,7 +40,7 @@ public class Calculator {
      * Example: {@code subtract(5, 3) = 2}
      */
     public double subtract(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return a-b;
     }
 
     /**
@@ -49,7 +49,7 @@ public class Calculator {
      * Example: {@code multiply(3, 4) = 12}
      */
     public double multiply(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return a*b;
     }
 
     /**
@@ -58,7 +58,10 @@ public class Calculator {
      * Example: {@code divide(7, 2) = 3.5}
      */
     public double divide(double a, double b) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (b==0.0) {
+            throw new IllegalArgumentException("Division by zero is prohibited");
+        }
+        return a/b;
     }
 
     /**
@@ -67,7 +70,10 @@ public class Calculator {
      * Example: {@code power(2, 3) = 8}
      */
     public double power(double base, int exponent) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (base==0.0 && exponent <0) {
+            throw new IllegalArgumentException("You cannot raise zero to a negative value");
+        }
+        return Math.pow(base, exponent);
     }
 
     /**
@@ -76,7 +82,10 @@ public class Calculator {
      * Example: {@code sqrt(16) = 4}
      */
     public double sqrt(double x) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (x<0.0) {
+            throw new IllegalArgumentException("There is no square root of a negative number");
+        }
+        return Math.sqrt(x);
     }
 
     /**
@@ -85,6 +94,16 @@ public class Calculator {
      * Example: {@code factorial(5) = 120}
      */
     public long factorial(int n) {
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (n<0) {
+            throw new IllegalArgumentException("Factorial of a negative number is undefined");
+        }
+        if (n>20) {
+            throw new ArithmeticException("Result overflow the long range values");
+        }
+        long result = 1l;
+        for (int i = 2; i <=n; i++) {
+            result *= i;
+        }
+        return result;
     }
 }
